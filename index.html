@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" href="assets/models/ramiro.glb" as="fetch" crossorigin="anonymous">
     <script id="model-viewer-library" type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-    <link rel="stylesheet" href="style.css?v=index-paper-aligned-v85">
+    <link rel="stylesheet" href="style.css?v=project-categories-details-v3">
   </head>
   <body>
     <header id="bar" class="site-header">
@@ -72,9 +72,20 @@
             <small>Filmografía</small>
             <h2 class="display"><span><i>Trabajos</i></span></h2>
           </div>
+          <div class="project-filters" role="group" aria-label="Filtrar trabajos por categoría">
+            <button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="project-filter" type="button" data-filter="short-film" aria-pressed="false">Cortometrajes</button>
+            <button class="project-filter" type="button" data-filter="photography" aria-pressed="false">Fotografía</button>
+            <button class="project-filter" type="button" data-filter="music-video" aria-pressed="false">Videoclips</button>
+            <button class="project-filter" type="button" data-filter="networks" aria-pressed="false">Redes</button>
+            <button class="project-filter" type="button" data-filter="demo-reel" aria-pressed="false">Demo reel</button>
+            <button class="project-filter" type="button" data-filter="advertising" aria-pressed="false">Publicidad</button>
+            <button class="project-filter" type="button" data-filter="motion-graphics" aria-pressed="false">Motion graphics</button>
+            <button class="project-filter" type="button" data-filter="documentary" aria-pressed="false">Documental</button>
+          </div>
           <div id="escenario" class="project-scene">
             <div id="stage" class="project-stage">
-            <article class="project-card">
+            <article class="project-card" data-category="short-film">
               <div class="project-media photo-gallery" data-gallery="assets/portfolio/ofensa-01.webp,assets/portfolio/ofensa-02.webp,assets/portfolio/ofensa-03.webp,assets/portfolio/ofensa-04.webp,assets/portfolio/ofensa-05.webp,assets/portfolio/ofensa-06.webp,assets/portfolio/ofensa-07.webp,assets/portfolio/ofensa-08.webp,assets/portfolio/ofensa-09.webp,assets/portfolio/ofensa-10.webp,assets/portfolio/ofensa-11.webp,assets/portfolio/ofensa-12.webp">
                 <img class="project-thumbnail gallery-frame-current" src="assets/portfolio/ofensa-01.webp" alt="Fotograma de Ofensa del Credo">
                 <img class="project-thumbnail gallery-frame-next" alt="" aria-hidden="true">
@@ -83,13 +94,13 @@
                 <p class="project-type">2025</p>
                 <h3>Ofensa del Credo<span class="project-category">Cortometraje</span></h3>
                 <p class="project-role">Microfonista</p>
-                <span class="project-link muted">No disponible</span>
+                <a class="project-link" href="proyecto.html?id=ofensa-del-credo">Ver trabajo <span aria-hidden="true">↗</span></a>
                 <span class="project-number">01 / 07</span>
               </div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="music-video">
               <div class="project-media">
                 <img class="project-thumbnail" src="https://img.youtube.com/vi/fQGVM1bWC94/maxresdefault.jpg"
                   data-fallback="https://img.youtube.com/vi/fQGVM1bWC94/hqdefault.jpg" alt="">
@@ -102,13 +113,13 @@
                 <p class="project-type">2026</p>
                 <h3>Náuseas<span class="project-category">Videoclip</span></h3>
                 <p class="project-role">Asistente de arte</p>
-                <a class="project-link" href="https://www.youtube.com/watch?v=fQGVM1bWC94" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+                <a class="project-link" href="proyecto.html?id=nauseas">Ver trabajo <span aria-hidden="true">↗</span></a>
                 <span class="project-number">02 / 07</span>
               </div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="networks">
               <div class="project-media">
                 <img class="project-thumbnail" src="assets/portfolio/junio-titeres.jpg" alt="">
                 <video class="project-preview" poster="assets/portfolio/junio-titeres.jpg" muted loop playsinline preload="metadata" aria-label="Avance de la cobertura Junio con Títeres">
@@ -118,15 +129,15 @@
               </div>
               <div class="project-info">
                 <p class="project-type">2026</p>
-                <h3>Junio con Títeres<span class="project-category">Cobertura</span></h3>
+                <h3>Junio con Títeres<span class="project-category">Redes</span></h3>
                 <p class="project-role">Operador de cámara y editor</p>
-                <span class="project-link muted">No disponible</span>
+                <a class="project-link" href="proyecto.html?id=junio-con-titeres">Ver trabajo <span aria-hidden="true">↗</span></a>
                 <span class="project-number">03 / 07</span>
               </div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="networks">
               <div class="project-media project-media-dark">
                 <img class="project-thumbnail" src="assets/portfolio/jellt-blues.jpg" alt="Jellt Blues en El Faro Club">
                 <video class="project-preview" poster="assets/portfolio/jellt-blues.jpg" muted loop playsinline preload="metadata" aria-label="Avance de la cobertura Jellt Blues">
@@ -136,15 +147,15 @@
               </div>
               <div class="project-info">
                 <p class="project-type">2026</p>
-                <h3>Jellt Blues<span class="project-category">Cobertura</span></h3>
+                <h3>Jellt Blues<span class="project-category">Redes</span></h3>
                 <p class="project-role">Operador de cámara y editor</p>
-                <span class="project-link muted">No disponible</span>
+                <a class="project-link" href="proyecto.html?id=jellt-blues">Ver trabajo <span aria-hidden="true">↗</span></a>
                 <span class="project-number">04 / 07</span>
               </div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="documentary">
               <div class="project-media">
                 <img class="project-thumbnail" src="assets/portfolio/femme-show-thumbnail.jpg"
                   data-fallback="https://img.youtube.com/vi/GctYw-XGwB8/maxresdefault.jpg?refresh=20261124" alt="">
@@ -157,25 +168,29 @@
                 <p class="project-type">2026</p>
                 <h3>Femme Show<span class="project-category">Documental</span></h3>
                 <p class="project-role">Dirección de fotografía y montajista</p>
-                <a class="project-link" href="https://www.youtube.com/watch?v=GctYw-XGwB8" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+                <a class="project-link" href="proyecto.html?id=femme-show">Ver trabajo <span aria-hidden="true">↗</span></a>
                 <span class="project-number">05 / 07</span>
               </div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
 
-            <article class="project-card project-upcoming">
+            <article class="project-card project-upcoming" data-category="short-film">
               <div class="project-media"></div>
-              <div class="project-info"><p class="project-type">2026</p><h3>Las Cigarras<span class="project-category">Cortometraje</span></h3><p class="project-role">Asistente de producción</p><span class="project-link muted">Próximamente</span><span class="project-number">06 / 07</span></div>
+              <div class="project-info"><p class="project-type">2026</p><h3>Las Cigarras<span class="project-category">Cortometraje</span></h3><p class="project-role">Asistente de producción</p><a class="project-link" href="proyecto.html?id=las-cigarras">Ver trabajo <span aria-hidden="true">↗</span></a><span class="project-number">06 / 07</span></div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
 
-            <article class="project-card project-upcoming">
+            <article class="project-card project-upcoming" data-category="short-film">
               <div class="project-media"></div>
-              <div class="project-info"><p class="project-type">2026</p><h3>La Coartada<span class="project-category">Cortometraje</span></h3><p class="project-role">Microfonista</p><span class="project-link muted">Próximamente</span><span class="project-number">07 / 07</span></div>
+              <div class="project-info"><p class="project-type">2026</p><h3>La Coartada<span class="project-category">Cortometraje</span></h3><p class="project-role">Microfonista</p><a class="project-link" href="proyecto.html?id=la-coartada">Ver trabajo <span aria-hidden="true">↗</span></a><span class="project-number">07 / 07</span></div>
               <div class="vineta"></div><div class="lineas-tv"></div>
             </article>
             </div>
           </div>
+          <p id="project-empty" class="project-empty" hidden>
+            Todavía no hay trabajos publicados en esta categoría. Pronto voy a sumar más.
+            <a href="#contacto">Hablemos de tu proyecto ↗</a>
+          </p>
         </div>
       </section>
 
@@ -263,10 +278,13 @@
           </div>
           <div class="contact-grid">
             <div class="contact-work">
-              <p class="etq">Disponible para proyectos de</p>
+              <p class="etq">Disponible para proyectos de todo tipo</p>
+              <p class="contact-openness">Estoy abierto a propuestas, trabajos y colaboraciones en el mundo audiovisual y digital. Puedo sumarme en edición, cámara u otras áreas, y adaptarme a las necesidades de cada proyecto.</p>
+              <p class="contact-format-intro">Algunos formatos en los que me interesa trabajar:</p>
               <ul>
-                <li>Cortometrajes</li><li>Videoclips</li><li>Documentales</li>
-                <li>Coberturas</li><li>Sesiones fotográficas</li><li>Contenido y publicidad</li>
+                <li>Cortometrajes</li><li>Fotografía</li><li>Videoclips</li><li>Redes</li>
+                <li>Edición para YouTube</li><li>Publicidad</li><li>Motion graphics</li>
+                <li>Documentales</li><li>Coberturas</li>
               </ul>
             </div>
             <div class="contact-email-block">
@@ -448,7 +466,10 @@
       const progressBar = document.querySelector("#progreso");
       const projectScene = document.querySelector("#escenario");
       const workSection = document.querySelector("#trabajos");
-      const cards = [...document.querySelectorAll(".project-card")];
+      const allCards = [...document.querySelectorAll(".project-card")];
+      let cards = allCards;
+      const projectFilters = document.querySelector(".project-filters");
+      const emptyProjects = document.querySelector("#project-empty");
       projectScene.style.setProperty("--project-count", cards.length);
       let cardHeight = 0;
       let cardMargin = 0;
@@ -480,11 +501,48 @@
       }
 
       function measureProjectCards() {
+        if (!cards.length) {
+          cardHeight = 0;
+          cardMargin = 0;
+          return;
+        }
         cardHeight = cards[0].offsetHeight;
         cardMargin = parseFloat(getComputedStyle(cards[0]).top) || 0;
       }
 
       measureProjectCards();
+
+      function filterProjects(category) {
+        allCards.forEach((card) => {
+          pausePreview(card);
+          card.hidden = category !== "all" && card.dataset.category !== category;
+          card.classList.remove("activa");
+          card.style.transform = "";
+          card.style.zIndex = "";
+          card.style.removeProperty("--shade");
+        });
+        cards = allCards.filter((card) => !card.hidden);
+        projectScene.hidden = cards.length === 0;
+        emptyProjects.hidden = cards.length !== 0;
+        projectScene.style.setProperty("--project-count", cards.length);
+        cards.forEach((card, index) => {
+          const number = card.querySelector(".project-number");
+          if (number) number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+        });
+        projectFilters.querySelectorAll(".project-filter").forEach((button) => {
+          const selected = button.dataset.filter === category;
+          button.classList.toggle("is-active", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        measureProjectCards();
+        scheduleScrollEffects();
+      }
+
+      projectFilters.addEventListener("click", (event) => {
+        const button = event.target.closest(".project-filter");
+        if (!button) return;
+        filterProjects(button.dataset.filter);
+      });
 
       function menuAbierto(open) {
         window.clearTimeout(menuCloseTimer);
@@ -639,7 +697,7 @@
         syncPointerPreview();
       }, { passive: true });
 
-      cards.forEach((card) => {
+      allCards.forEach((card) => {
         if (hasFinePointer) {
           card.addEventListener("pointerenter", () => playPreview(card));
           card.addEventListener("pointerleave", () => pausePreview(card));
@@ -714,7 +772,9 @@
 
         const rect = projectScene.getBoundingClientRect();
         const workRect = workSection.getBoundingClientRect();
-        const position = Math.max(0, Math.min(cards.length - 1, -rect.top / window.innerHeight));
+        const position = cards.length
+          ? Math.max(0, Math.min(cards.length - 1, -rect.top / window.innerHeight))
+          : 0;
         sceneActive = rect.top < window.innerHeight * 0.5 && rect.bottom > window.innerHeight * 0.5;
         const activeIndex = Math.round(position);
 
