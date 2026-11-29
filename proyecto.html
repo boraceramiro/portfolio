@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=project-categories-details-v3">
+    <link rel="stylesheet" href="style.css?v=restored-work-grid-v1">
   </head>
   <body class="project-detail-page">
     <main id="project-detail" class="project-detail" aria-live="polite">
@@ -55,6 +55,39 @@
           description: "Realicé cámara y edición para esta cobertura.",
           image: "assets/portfolio/jellt-blues.jpg",
           imageAlt: "Jellt Blues en El Faro Club"
+        },
+        "manchoo0-short": {
+          title: "Clip para Manchoo0",
+          category: "Redes",
+          year: "2026",
+          role: "Editor",
+          description: "Short creado para Manchoo0.",
+          image: "https://img.youtube.com/vi/93VlIVLUQ_s/hqdefault.jpg",
+          imageAlt: "Miniatura del short para Manchoo0",
+          videoId: "93VlIVLUQ_s",
+          videoUrl: "https://youtube.com/shorts/93VlIVLUQ_s",
+          isShort: true
+        },
+        "franco-short": {
+          title: "Clip para francobertello74",
+          category: "Redes",
+          year: "2026",
+          role: "Editor",
+          description: "Short creado para francobertello74.",
+          image: "https://img.youtube.com/vi/DV8KzTE_cSE/hqdefault.jpg",
+          imageAlt: "Vista previa del short para francobertello74",
+          videoId: "DV8KzTE_cSE",
+          videoUrl: "https://youtube.com/shorts/DV8KzTE_cSE",
+          isShort: true
+        },
+        "franco-thumbnail": {
+          title: "Miniatura para francobertello74",
+          category: "Diseño gráfico",
+          year: "2026",
+          role: "Diseño de miniatura",
+          description: "Miniatura diseñada para el contenido de francobertello74.",
+          image: "assets/portfolio/francobertello74-thumbnail.jpg",
+          imageAlt: "Miniatura diseñada para francobertello74"
         },
         "femme-show": {
           title: "Femme Show",
@@ -131,6 +164,7 @@
         article.querySelector(".project-detail-fact-year").textContent = item.year;
 
         const media = article.querySelector(".project-detail-media");
+        if (item.isShort) media.classList.add("project-detail-media-vertical");
         if (item.videoId) {
           const frame = document.createElement("iframe");
           frame.src = `https://www.youtube-nocookie.com/embed/${item.videoId}`;
