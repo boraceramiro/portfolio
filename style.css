@@ -888,6 +888,55 @@ button {
   text-transform: uppercase;
 }
 
+.project-detail-videos {
+  padding: clamp(32px, 6vw, 72px) 0;
+  border-bottom: 1px solid rgb(17 17 17 / 22%);
+}
+
+.project-detail-videos-title {
+  margin: 0 0 24px;
+  font-family: "Obviously Wide Bold", "Obviously Wide Medium", "Arial Black", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.project-detail-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-detail-video-item {
+  min-width: 0;
+}
+
+.project-detail-video-item iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #202127;
+}
+
+.project-detail-video-caption {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.project-detail-video-caption h3 {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.2;
+}
+
+.project-detail-video-caption a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
 .project-detail-content {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr);
@@ -1945,6 +1994,10 @@ button {
   .project-stage {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .project-detail-videos-grid {
+    grid-template-columns: 1fr;
   }
 
   .work-section .project-info {

@@ -53,6 +53,25 @@
           videoId: "fQGVM1bWC94",
           videoUrl: "https://www.youtube.com/watch?v=fQGVM1bWC94"
         },
+        "francobertello74-server": {
+          title: "Franco Bertello",
+          category: "YouTube",
+          year: "2026",
+          role: "Editor",
+          description: "Edición de videos para el canal de Franco Bertello.",
+          image: "https://img.youtube.com/vi/2mVkEtOnbVA/maxresdefault.jpg",
+          imageAlt: "Videos editados para Franco Bertello",
+          videoId: "2mVkEtOnbVA",
+          videoUrl: "https://youtu.be/2mVkEtOnbVA",
+          videos: [
+            {
+              title: "A LOS TIROS CON TODO EL SERVER EN ROB RUN",
+              date: "2026-12-05",
+              videoId: "2mVkEtOnbVA",
+              videoUrl: "https://youtu.be/2mVkEtOnbVA"
+            }
+          ]
+        },
         "junio-con-titeres": {
           title: "Junio con Títeres",
           category: "Cobertura",
@@ -128,6 +147,7 @@
             <p class="project-detail-year">${item.year}</p>
           </header>
           <div class="project-detail-media"></div>
+          <section class="project-detail-videos" hidden></section>
           <div class="project-detail-content">
             <p class="project-detail-description"></p>
             <dl class="project-detail-facts">
@@ -147,7 +167,12 @@
 
         const media = article.querySelector(".project-detail-media");
         if (item.isShort) media.classList.add("project-detail-media-vertical");
-        if (item.videoId) {
+        if (item.videos && item.videos.length) {
+          const image = document.createElement("img");
+          image.src = item.image;
+          image.alt = item.imageAlt;
+          media.append(image);
+        } else if (item.videoId) {
           const frame = document.createElement("iframe");
           frame.src = `https://www.youtube-nocookie.com/embed/${item.videoId}`;
           frame.title = `Video de ${item.title}`;
@@ -166,6 +191,47 @@
           placeholder.className = "project-detail-placeholder";
           placeholder.textContent = item.status || "Imagen próximamente";
           media.append(placeholder);
+        }
+
+        if (item.videos && item.videos.length) {
+          const videosSection = article.querySelector(".project-detail-videos");
+          videosSection.hidden = false;
+          const heading = document.createElement("h2");
+          heading.className = "project-detail-videos-title";
+          heading.textContent = item.videos.length === 1 ? "Video editado" : "Videos editados";
+          videosSection.append(heading);
+
+          const videosGrid = document.createElement("div");
+          videosGrid.className = "project-detail-videos-grid";
+          item.videos
+            .slice()
+            .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"))
+            .forEach((video) => {
+              const videoCard = document.createElement("article");
+              videoCard.className = "project-detail-video-item";
+
+              const frame = document.createElement("iframe");
+              frame.src = `https://www.youtube-nocookie.com/embed/${video.videoId}`;
+              frame.title = video.title;
+              frame.loading = "lazy";
+              frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+              frame.referrerPolicy = "strict-origin-when-cross-origin";
+              frame.allowFullscreen = true;
+
+              const caption = document.createElement("div");
+              caption.className = "project-detail-video-caption";
+              const title = document.createElement("h3");
+              title.textContent = video.title;
+              const link = document.createElement("a");
+              link.href = video.videoUrl;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = "Ver en YouTube ↗";
+              caption.append(title, link);
+              videoCard.append(frame, caption);
+              videosGrid.append(videoCard);
+            });
+          videosSection.append(videosGrid);
         }
 
         const videoFact = article.querySelector(".project-detail-video-fact");
