@@ -409,8 +409,8 @@ button {
 .hero-notion {
   position: relative;
   display: inline-block;
-  width: min(1em, calc(var(--paper-grid-step) * 4));
-  height: min(1em, calc(var(--paper-grid-step) * 4));
+  width: min(1.1em, calc(var(--paper-grid-step) * 4.5));
+  height: min(1.1em, calc(var(--paper-grid-step) * 4.5));
   margin-inline: .015em;
   vertical-align: -.04em;
 }
